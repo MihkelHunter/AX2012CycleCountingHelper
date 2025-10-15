@@ -161,6 +161,7 @@ func uniqueLocationsToCSV(baseFilename string, data []SqlLaoseis) {
 		defer file.Close()
 
 		writer := csv.NewWriter(file)
+		writer.UseCRLF = true
 		defer writer.Flush()
 
 		if err := writer.Write([]string{"Ladu", "Laokoht", "Kaust"}); err != nil {
